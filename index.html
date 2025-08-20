@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎯 Tap Counter Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: teal;
+      color: white;
+      padding: 15px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .container {
+      margin-top: 50px;
+    }
+    .timer, .score, .highscore {
+      font-size: 24px;
+      margin: 10px 0;
+    }
+    .score {
+      font-size: 32px;
+      font-weight: bold;
+    }
+    .highscore {
+      color: gray;
+      font-size: 20px;
+    }
+    .tap-btn {
+      width: 150px;
+      height: 150px;
+      background: teal;
+      color: white;
+      border-radius: 50%;
+      font-size: 24px;
+      font-weight: bold;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 30px auto;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease;
+    }
+    .tap-btn:active {
+      transform: scale(0.9);
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      border: none;
+      background: teal;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background: gray;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <header>🎯 Tap Counter Game</header>
+  <div class="container">
+    <div class="timer">Time Left: <span id="time">10</span> s</div>
+    <div class="score">Score: <span id="score">0</span></div>
+    <div class="highscore">High Score: <span id="highscore">0</span></div>
+    
+    <div class="tap-btn" id="tapBtn">TAP!</div>
+    
+    <button id="startBtn">Start Game</button>
+  </div>
+
+  <script>
+    let score = 0;
+    let highScore = 0;
+    let timeLeft = 10;
+    let isPlaying = false;
+    let timer = null;
+
+    const scoreEl = document.getElementById("score");
+    const highScoreEl = document.getElementById("highscore");
+    const timeEl = document.getElementById("time");
+    const tapBtn = document.getElementById("tapBtn");
+    const startBtn = document.getElementById("startBtn");
+
+    function startGame() {
+      score = 0;
+      timeLeft = 10;
+      isPlaying = true;
+      scoreEl.textContent = score;
+      timeEl.textContent = timeLeft;
+      startBtn.disabled = true;
+
+      timer = setInterval(() => {
+        timeLeft--;
+        timeEl.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          isPlaying = false;
+          startBtn.disabled = false;
+          if (score > highScore) {
+            highScore = score;
+            highScoreEl.textContent = highScore;
+          }
+        }
+      }, 1000);
+    }
+
+    function incrementScore() {
+      if (isPlaying) {
+        score++;
+        scoreEl.textContent = score;
+      }
+    }
+
+    tapBtn.addEventListener("click", incrementScore);
+    startBtn.addEventListener("click", startGame);
+  </script>
+</body>
+</html>
